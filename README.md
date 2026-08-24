@@ -24,7 +24,29 @@ The application combines voice interaction, product search, shopping suggestions
 
 \---
 
+---
 
+## 📸 Application Screenshots
+
+### 🏠 Dashboard
+
+![Voice Shopping Assistant Dashboard](screenshots/dashboard.png)
+
+### 🛒 Shopping List
+
+![Shopping List](screenshots/shopping-list.png)
+
+### 🔎 Product Search
+
+![Product Search](screenshots/product-search.png)
+
+### 🎙️ Voice Interaction
+
+![Voice Interaction](screenshots/voice-command.png)
+
+
+
+\---
 
 \## ✨ Features
 
