@@ -1,0 +1,222 @@
+[
+  {
+    "id": 1,
+    "name": "Organic Apple",
+    "brand": "FreshFarm",
+    "category": "Produce",
+    "price": 149,
+    "unit": "1 kg",
+    "rating": 4.6,
+    "organic": true,
+    "available": true
+  },
+  {
+    "id": 2,
+    "name": "Royal Gala Apple",
+    "brand": "NatureFresh",
+    "category": "Produce",
+    "price": 189,
+    "unit": "1 kg",
+    "rating": 4.5,
+    "organic": false,
+    "available": true
+  },
+  {
+    "id": 3,
+    "name": "Fresh Bananas",
+    "brand": "FarmFresh",
+    "category": "Produce",
+    "price": 59,
+    "unit": "1 kg",
+    "rating": 4.4,
+    "organic": false,
+    "available": true
+  },
+  {
+    "id": 4,
+    "name": "Organic Bananas",
+    "brand": "GreenBasket",
+    "category": "Produce",
+    "price": 99,
+    "unit": "1 kg",
+    "rating": 4.7,
+    "organic": true,
+    "available": true
+  },
+  {
+    "id": 5,
+    "name": "Amul Taaza Milk",
+    "brand": "Amul",
+    "category": "Dairy",
+    "price": 32,
+    "unit": "500 ml",
+    "rating": 4.7,
+    "organic": false,
+    "available": true
+  },
+  {
+    "id": 6,
+    "name": "Organic Almond Milk",
+    "brand": "AlmondCo",
+    "category": "Dairy",
+    "price": 189,
+    "unit": "1 L",
+    "rating": 4.5,
+    "organic": true,
+    "available": true
+  },
+  {
+    "id": 7,
+    "name": "Whole Wheat Bread",
+    "brand": "Modern",
+    "category": "Bakery",
+    "price": 55,
+    "unit": "400 g",
+    "rating": 4.4,
+    "organic": false,
+    "available": true
+  },
+  {
+    "id": 8,
+    "name": "Brown Bread",
+    "brand": "Harvest",
+    "category": "Bakery",
+    "price": 48,
+    "unit": "400 g",
+    "rating": 4.3,
+    "organic": false,
+    "available": true
+  },
+  {
+    "id": 9,
+    "name": "Premium Coffee",
+    "brand": "Nescafe",
+    "category": "Beverages",
+    "price": 299,
+    "unit": "200 g",
+    "rating": 4.6,
+    "organic": false,
+    "available": true
+  },
+  {
+    "id": 10,
+    "name": "Green Tea",
+    "brand": "Organic India",
+    "category": "Beverages",
+    "price": 175,
+    "unit": "25 bags",
+    "rating": 4.7,
+    "organic": true,
+    "available": true
+  },
+  {
+    "id": 11,
+    "name": "Potato Chips",
+    "brand": "Lay's",
+    "category": "Snacks",
+    "price": 20,
+    "unit": "50 g",
+    "rating": 4.3,
+    "organic": false,
+    "available": true
+  },
+  {
+    "id": 12,
+    "name": "Dark Chocolate",
+    "brand": "Amul",
+    "category": "Snacks",
+    "price": 120,
+    "unit": "150 g",
+    "rating": 4.6,
+    "organic": false,
+    "available": true
+  },
+  {
+    "id": 13,
+    "name": "Fresh Tomatoes",
+    "brand": "FarmFresh",
+    "category": "Produce",
+    "price": 45,
+    "unit": "1 kg",
+    "rating": 4.4,
+    "organic": false,
+    "available": true
+  },
+  {
+    "id": 14,
+    "name": "Organic Tomatoes",
+    "brand": "GreenBasket",
+    "category": "Produce",
+    "price": 75,
+    "unit": "1 kg",
+    "rating": 4.6,
+    "organic": true,
+    "available": true
+  },
+  {
+    "id": 15,
+    "name": "Fresh Potatoes",
+    "brand": "FarmFresh",
+    "category": "Produce",
+    "price": 35,
+    "unit": "1 kg",
+    "rating": 4.3,
+    "organic": false,
+    "available": true
+  },
+  {
+    "id": 16,
+    "name": "Organic Carrots",
+    "brand": "GreenBasket",
+    "category": "Produce",
+    "price": 85,
+    "unit": "1 kg",
+    "rating": 4.5,
+    "organic": true,
+    "available": true
+  },
+  {
+    "id": 17,
+    "name": "Amul Butter",
+    "brand": "Amul",
+    "category": "Dairy",
+    "price": 58,
+    "unit": "100 g",
+    "rating": 4.7,
+    "organic": false,
+    "available": true
+  },
+  {
+    "id": 18,
+    "name": "Amul Cheese",
+    "brand": "Amul",
+    "category": "Dairy",
+    "price": 125,
+    "unit": "200 g",
+    "rating": 4.6,
+    "organic": false,
+    "available": true
+  },
+  {
+    "id": 19,
+    "name": "Digestive Biscuits",
+    "brand": "Harvest",
+    "category": "Bakery",
+    "price": 85,
+    "unit": "250 g",
+    "rating": 4.5,
+    "organic": false,
+    "available": true
+  },
+  {
+    "id": 20,
+    "name": "Chocolate Cookies",
+    "brand": "Modern",
+    "category": "Bakery",
+    "price": 65,
+    "unit": "200 g",
+    "rating": 4.4,
+    "organic": false,
+    "available": true
+  }
+]

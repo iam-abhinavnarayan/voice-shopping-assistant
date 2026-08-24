@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="VoxCart - Voice Activated Shopping Assistant">
+<title>VoxCart | Voice Shopping Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="background-glow glow-one"></div>
+<div class="background-glow glow-two"></div>
+
+<div class="app-container">
+<aside class="sidebar">
+<div class="logo-area"><div class="logo-icon">V</div><div><h1>VoxCart</h1><span>AI SHOPPING</span></div></div>
+<nav class="navigation">
+<button class="nav-item active" onclick="scrollToSection('homeSection')"><span>◉</span> Home</button>
+<button class="nav-item" onclick="scrollToSection('listSection')"><span>✓</span> My List</button>
+<button class="nav-item" onclick="openSearch()"><span>⌕</span> Search</button>
+<button class="nav-item" onclick="scrollToSection('smartSection')"><span>✦</span> Smart Picks</button>
+</nav>
+<div class="sidebar-bottom"><div class="assistant-status"><span class="status-dot"></span><div><strong>AI Assistant</strong><small>Ready to help</small></div></div></div>
+</aside>
+
+<main class="main-content">
+<header class="topbar">
+<div class="mobile-logo"><div class="logo-icon">V</div><strong>VoxCart</strong></div>
+<div class="topbar-right">
+<button id="languageButton" class="language-button" onclick="changeLanguage()">🌐 EN</button>
+<div class="profile"><div class="profile-avatar">A</div><div class="profile-text"><strong>Shopper</strong><small>Personal cart</small></div></div>
+</div>
+</header>
+
+<section id="homeSection" class="hero-section">
+<div class="hero-content">
+<span class="eyebrow">VOICE-FIRST SHOPPING</span>
+<h2>Just say it.<br><span>We'll add it.</span></h2>
+<p class="hero-description">Your intelligent shopping assistant that understands natural language, quantities and everyday requests.</p>
+<div class="command-example"><span class="example-label">TRY SAYING</span><span class="example-text">"Add 2 bottles of milk"</span></div>
+<div class="voice-control">
+<button id="micButton" class="mic-button" onclick="startListening()">🎙️</button>
+<div id="micStatus" class="mic-status">Tap to speak</div>
+<div id="voiceText" class="voice-text">Tell me what you want to buy.</div>
+</div>
+</div>
+<div class="hero-visual">
+<div class="orb"><div class="orb-inner">✦</div></div>
+<div class="floating-card card-one"><span>🥛</span><div><strong>Milk</strong><small>Added × 2</small></div></div>
+<div class="floating-card card-two"><span>🍎</span><div><strong>Apples</strong><small>Fresh choice</small></div></div>
+</div>
+</section>
+
+<section id="listSection" class="content-section">
+<div class="section-header"><div><span class="section-label">YOUR CART</span><h2>Shopping List</h2></div><div id="itemCount" class="item-count">0 items</div></div>
+<div id="shoppingList" class="shopping-list">
+<div class="empty-state"><div class="empty-icon">🛒</div><h3>Your list is empty</h3><p>Use your voice to add your first item.</p></div>
+</div>
+</section>
+
+<section id="smartSection" class="content-section">
+<div class="section-header"><div><span class="section-label">AI RECOMMENDATIONS</span><h2>Smart Picks</h2></div>
+<button class="refresh-button" onclick="loadSuggestions()">↻ Refresh</button></div>
+<div id="suggestionsContainer" class="suggestions-grid">
+<div class="suggestion-card"><div class="suggestion-icon">🍎</div><div class="suggestion-info"><span>Frequently bought</span><h3>Apples</h3></div><button onclick="addItem('apples',1)">+</button></div>
+<div class="suggestion-card"><div class="suggestion-icon">🥛</div><div class="suggestion-info"><span>Popular choice</span><h3>Milk</h3></div><button onclick="addItem('milk',1)">+</button></div>
+<div class="suggestion-card"><div class="suggestion-icon">🍞</div><div class="suggestion-info"><span>Breakfast essential</span><h3>Bread</h3></div><button onclick="addItem('bread',1)">+</button></div>
+</div>
+</section>
+
+<section id="searchSection" class="content-section search-section">
+<div class="section-header"><div><span class="section-label">PRODUCT DISCOVERY</span><h2>Find what you need</h2></div><span class="search-badge">🎙️ Voice enabled</span></div>
+<div class="search-box">
+<div class="search-input-wrapper"><span class="search-icon">⌕</span><input id="searchInput" type="text" placeholder="Search products..."></div>
+<button class="search-mic" onclick="startSearchListening()">🎙️</button>
+<button class="search-button" onclick="searchProducts()">Search</button>
+</div>
+<div class="filter-row">
+<button class="filter-chip" onclick="quickSearch('organic')">🌱 Organic</button>
+<button class="filter-chip" onclick="quickSearch('apple')">🍎 Apples</button>
+<button class="filter-chip" onclick="quickSearch('milk')">🥛 Milk</button>
+<button class="filter-chip" onclick="quickSearch('bread')">🍞 Bread</button>
+<button class="filter-chip" onclick="quickSearch('coffee')">☕ Coffee</button>
+</div>
+<div id="productResults" class="product-results"></div>
+</section>
+
+<section id="howSection" class="content-section">
+<div class="section-header"><div><span class="section-label">SIMPLE & SMART</span><h2>How it works</h2></div></div>
+<div class="steps-grid">
+<div class="step-card"><div class="step-number">01</div><div class="step-icon">🎙️</div><h3>Speak naturally</h3><p>Say what you need just like you would tell a person.</p></div>
+<div class="step-card"><div class="step-number">02</div><div class="step-icon">🧠</div><h3>AI understands</h3><p>VoxCart identifies products, quantities and your intent.</p></div>
+<div class="step-card"><div class="step-number">03</div><div class="step-icon">🛒</div><h3>Cart updates</h3><p>Your shopping list updates instantly and intelligently.</p></div>
+</div>
+</section>
+
+<section id="featuresSection" class="content-section">
+<div class="section-header"><div><span class="section-label">VOXCART FEATURES</span><h2>Built for effortless shopping</h2></div></div>
+<div class="features-grid">
+<div class="feature-card"><div class="feature-icon">🎤</div><h3>Voice Commands</h3><p>Add, remove and update items using natural language.</p></div>
+<div class="feature-card"><div class="feature-icon">🔎</div><h3>Smart Search</h3><p>Search products by name, brand and price.</p></div>
+<div class="feature-card"><div class="feature-icon">✦</div><h3>AI Suggestions</h3><p>Discover useful products based on shopping history.</p></div>
+<div class="feature-card"><div class="feature-icon">🔄</div><h3>Smart Substitutes</h3><p>Find alternatives when your preferred product isn't available.</p></div>
+</div>
+</section>
+
+<footer class="footer">
+<div class="footer-brand"><div class="logo-icon">V</div><div><strong>VoxCart</strong><span>Voice Activated Shopping</span></div></div>
+<p>Shop smarter. Speak naturally.</p>
+<span class="footer-status"><span class="status-dot"></span> System online</span>
+</footer>
+</main>
+</div>
+
+<nav class="mobile-navigation">
+<button onclick="scrollToSection('homeSection')">◉ Home</button>
+<button onclick="scrollToSection('listSection')">✓ List</button>
+<button class="mobile-mic" onclick="startListening()">🎙️</button>
+<button onclick="openSearch()">⌕ Search</button>
+<button onclick="scrollToSection('smartSection')">✦ Smart</button>
+</nav>
+
+<script src="{{ url_for('static',filename='js/script.js') }}"></script>
+
+<script>
+function scrollToSection(id){const s=document.getElementById(id);if(s)s.scrollIntoView({behavior:"smooth",block:"start"});}
+function changeLanguage(){showConfirmation("English voice mode is active.");}
+async function loadSuggestions(){
+try{
+const r=await fetch("/api/suggestions"),data=await r.json();
+if(!data?.length)return;
+document.getElementById("suggestionsContainer").innerHTML=data.map(s=>`
+<div class="suggestion-card">
+<div class="suggestion-icon">${getSuggestionEmoji(s.category)}</div>
+<div class="suggestion-info"><span>${escapeHTML(s.reason)}</span><h3>${escapeHTML(s.name)}</h3></div>
+<button onclick="addItem('${escapeJS(s.name)}',1)">+</button>
+</div>`).join("");
+}catch(e){console.error("Suggestion error:",e);}
+}
+function getSuggestionEmoji(c){return{"Produce":"🍎","Dairy":"🥛","Bakery":"🍞","Beverages":"☕","Snacks":"🍫","Other":"🛒"}[c]||"🛒";}
+document.addEventListener("DOMContentLoaded",()=>setTimeout(loadSuggestions,500));
+</script>
+</body>
+</html>
